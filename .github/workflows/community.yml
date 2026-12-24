@@ -1,0 +1,23 @@
+name: Community Edition
+on:
+  push:
+    branches: [community-edition]
+  pull_request:
+    branches: [community-edition]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: node test/stock.test.js
+      - run: npm run build
+      - run: git diff --exit-code -- dist/

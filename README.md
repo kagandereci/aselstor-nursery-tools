@@ -2,7 +2,17 @@
 
 Tek fidanlık, tek cihaz ve tek kullanıcı için Türkçe stok ve satış uygulaması. Yalnızca bu sürüm için yazılmıştır. Bulut hesabı ve ticari uygulamayla veri bağlantısı yoktur.
 
-## İlk deneme
+[Tarayıcıda dene](https://aselstor-community.brightjam14.chatgpt.site/) · [ZIP indir](https://github.com/kagandereci/aselstor-nursery-tools/archive/refs/heads/community-edition.zip) · [Katkıda bulun](CONTRIBUTING.md)
+
+**İlk deneme için** örnek fidanlıkta Zeytin satırındaki Satış düğmesine basın. 5 adet satıp stok ve tutarı kontrol edin. Örnek veriler sayfayı yenileyince sıfırlanır. Gerçek kayıtlar için kendi fidanlığınıza geçin ve düzenli JSON yedeği alın. Web sürümü ve yerel sürüm ayrı depolama alanları kullanır.
+
+![Örnek fidanlıkta stok ve satış görünümü](docs/example.png)
+
+## Local-first nursery management
+
+Single-user nursery inventory, greenhouse and plot management, stock movements, sales and printable QR labels. The interface is in Turkish. Try the demo above or run `python3 start.py` after extracting the ZIP. Stock is stored in your browser profile. Keep regular JSON backups. This independent GPL-3.0-only edition lives on the `community-edition` branch. The default branch contains the separate MIT-licensed Nursery Tools project.
+
+## Bilgisayarda çalıştırma
 
 1. ZIP dosyasını bir klasöre çıkarın. Python 3 yüklü bilgisayarda Windows için Baslat.cmd, macOS için Baslat.command dosyasını açın. Terminalden aynı klasörde Windows'ta `py -3 start.py`, macOS ve Linux'ta `python3 start.py` kullanılabilir.
 2. Tarayıcı açılmazsa http://127.0.0.1:48173/ adresine gidin. Bu sayfayı yalnızca kendi bilgisayarınız açabilir. Kapatmak için terminalde Ctrl+C kullanın.
