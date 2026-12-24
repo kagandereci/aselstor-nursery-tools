@@ -2,6 +2,14 @@
 
 Fidanlık listelerinde boy ve gövde çapı ölçülerini düzenler, geçersiz CSV kayıtlarını ayırır ve cihazda QR üretir. Kurulumdan sonra internet bağlantısı gerekmez.
 
+## Stok aktarımı
+
+[Aracı aç](https://aselstor-nursery-tools.brightjam14.chatgpt.site/) ve örnekteki Biberiye miktarını düzelt. Excel’den başlıklarla birlikte yapıştır veya UTF-8 CSV aç. Tür ve Adet zorunlu. En fazla 1.000 parti ve 256.000 bayt desteklenir. Aselstor’da tanımlı tür adlarını satır satır yapıştırarak isteğe bağlı eşleştirme yapabilirsin. Firma hesabına bağlanmaz.
+
+Boş birim adet, boş aşama SATISA_HAZIR olur. Tekrarlar işaretlenir ve dosyada tutulur. Hatalı satırlar dışarıda kalır. Çıktıyı kontrol edip Aselstor’da Toplu Fide Girişi ekranından doğru konumu seçerek yükle. Önce küçük bir örnekle dene. Hesabındaki türler ve yetkiler son kabulü belirler.
+
+QR etiketleri sekmesi ayrı kod ve ölçü listesini kullanır.
+
 ## Kurulum gerektirmeyen etiket aracı
 
 [Çevrimdışı aracı indir](https://github.com/kagandereci/aselstor-nursery-tools/raw/refs/heads/main/dist/Aselstor-Nursery-Tools.html) ve kaydettiğin HTML dosyasını tarayıcıda aç. Tarayıcı kaynak metni gösterirse dosyayı .html uzantısıyla kaydet. Örneği dene veya **Dosya aç** ile UTF-8 CSV seç. Hataları metin alanında düzeltip **Kontrol et** düğmesine bas. Sadece geçerli kayıtları indir veya A4’e yazdır. Tarayıcının baskı üst ve alt bilgilerini kapat. Toplu baskıdan önce bir etiketi telefonla okut.

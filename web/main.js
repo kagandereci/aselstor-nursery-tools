@@ -37,7 +37,7 @@ const measure = (value) => formatRange(value, en ? "en-US" : "tr-TR");
 function localize() {
   document.documentElement.lang = en ? "en" : "tr";
   const copy = {
-    platform: t("Aselstor’a git ↗", "Visit Aselstor ↗"),
+    platform: t("Aselstor’a git", "Visit Aselstor"),
     language: t("English", "Türkçe"),
     title: t("Fidan listesinden QR etikete", "From plant list to QR labels"),
     intro: t(
@@ -201,3 +201,188 @@ $("download").onclick = () => {
 };
 localize();
 $("sample").click();
+
+import { prepareStock } from "../src/index.js";
+import stockSample from "../examples/stock.csv";
+const issues = {
+  HEADER: [
+    "Başlıklarda Tür ve Adet gerekli. Ek sütunları ve tekrarları kontrol edin.",
+    "Use species and quantity. Check extra or duplicate headers.",
+  ],
+  EMPTY: ["Başlıkların altına kayıt ekleyin.", "Add rows below the headers."],
+  LIMIT: ["En fazla 1.000 satır ve 256 KB.", "Up to 1,000 rows and 256 KB."],
+  NAME: ["Tür eksik veya listede yok", "Missing or unlisted species"],
+  WIDTH: ["Sütun sayısı farklı", "Wrong column count"],
+  UNSAFE: ["Formül veya geçersiz karakter", "Formula or unsupported character"],
+  COUNT: ["Pozitif tam sayı girin", "Enter a positive integer"],
+  boy: ["Boyu ve birimi kontrol edin", "Check height and unit"],
+  cap: ["Çapı ve birimi kontrol edin", "Check diameter and unit"],
+  STAGE: ["Aşamayı kontrol edin", "Check stage"],
+  ORIGIN: ["Yerli veya ithal girin", "Use YERLI or ITHAL"],
+  COUNTRY: ["Ülke için ithal seçin", "Country requires ITHAL"],
+  FILE: [
+    "UTF-8 CSV veya sekmeli metin kullanın.",
+    "Use UTF-8 CSV or tab-separated text.",
+  ],
+};
+const explain = (k) => (issues[k] || issues.FILE)[Number(en)];
+let result,
+  demo = true,
+  inputVersion = 0;
+function cell(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+function report() {
+  $("save").textContent = t("CSV indir", "Download CSV");
+  $("save").disabled = true;
+  $("totals").className = "bad";
+  $("lots").replaceChildren();
+  $("demo").textContent = demo ? t("Örnek liste", "Example list") : "";
+  try {
+    if (!$("sheet").value.trim()) {
+      $("totals").textContent = t("Liste bekleniyor", "Waiting for list");
+      return;
+    }
+    result = prepareStock($("sheet").value, $("library").value);
+    const { rows, valid } = result;
+    $("totals").className = "";
+    $("totals").textContent =
+      valid +
+      t(" parti hazır · ", " ready · ") +
+      (rows.length - valid) +
+      t(" hatalı", " invalid");
+    for (const { record, row, issues, repeated } of rows) {
+      const tr = document.createElement("tr");
+      if (issues.length || repeated) tr.className = "bad";
+      for (const v of [
+        record,
+        row.species || "—",
+        row.boy || "—",
+        row.miktar || "—",
+        issues.length
+          ? issues.map(explain).join(" · ")
+          : repeated
+            ? t("Tekrar · dahil", "Repeat · included")
+            : t("✓ Hazır", "✓ Ready"),
+      ])
+        tr.append(cell("td", v));
+      $("lots").append(tr);
+    }
+    $("save").disabled = !valid;
+    $("save").textContent =
+      t("Hazır partileri indir", "Download ready lots") +
+      " (" +
+      valid +
+      ") · CSV";
+  } catch (e) {
+    $("totals").textContent = explain(e.message);
+  }
+}
+function stockCopy() {
+  const labels = {
+    stockTab: t("Stok aktarımı", "Stock import"),
+    qrTab: t("QR etiketleri", "QR labels"),
+    stockTitle: t(
+      "Stok listenizi Aselstor’a hazırlayın",
+      "Prepare stock for Aselstor",
+    ),
+    lead: t(
+      "Excel’den yapıştırın, hatalı satırları düzeltin ve Toplu Fide Girişi için CSV indirin.",
+      "Paste from Excel, fix errors and download a CSV for bulk import.",
+    ),
+    listTitle: t("Fidan listesi", "Plant list"),
+    choose: t("CSV aç", "Open CSV"),
+    guide: t(
+      "İlk satıra Tür ve Adet başlıklarını yazın. Boy ve Çap için ölçü birimi ekleyin.",
+      "Start with species and quantity headers. Include units for height and diameter.",
+    ),
+    example: t("Örneği yükle", "Load example"),
+    clear: t("Temizle", "Clear"),
+    match: t(
+      "Firma tür listesiyle karşılaştır",
+      "Compare with company species",
+    ),
+    output: t("Aktarım önizlemesi", "Import preview"),
+    defaults: t(
+      "Boş birim “adet”, boş aşama “Satışa hazır” olur. Hatalı satırlar dosyaya eklenmez.",
+      "Blank unit defaults to adet and blank stage to SATISA_HAZIR. Invalid rows are excluded.",
+    ),
+    privacy: t(
+      "Liste cihazınızda işlenir. Hesabınıza otomatik kayıt yapılmaz. İçe aktarmadan önce tür adlarını firmanızdaki adlarla eşleştirin.",
+      "Processed locally. No automatic account changes. Match species names to your company before importing.",
+    ),
+    save: t("CSV indir", "Download CSV"),
+  };
+  for (const [id, v] of Object.entries(labels)) $(id).textContent = v;
+  $("library").placeholder = t(
+    "Her satıra bir tür adı yazın.",
+    "Enter one species per line.",
+  );
+  $("thead").replaceChildren(
+    ...(en
+      ? ["#", "Species", "Height", "Qty", "Check"]
+      : ["#", "Tür", "Boy", "Miktar", "Kontrol"]
+    ).map((h) => cell("th", h)),
+  );
+  report();
+}
+function tab(qr) {
+  $("qr").hidden = !qr;
+  $("stock").hidden = qr;
+  $("stockTab").setAttribute("aria-pressed", String(!qr));
+  $("qrTab").setAttribute("aria-pressed", String(qr));
+}
+$("stockTab").onclick = () => tab(false);
+$("qrTab").onclick = () => tab(true);
+$("language").addEventListener("click", stockCopy);
+$("sheet").oninput = () => {
+  inputVersion++;
+  demo = false;
+  report();
+};
+$("library").oninput = report;
+$("clear").onclick = () => {
+  inputVersion++;
+  demo = false;
+  $("sheet").value = "";
+  report();
+  $("sheet").focus();
+};
+$("example").onclick = () => {
+  inputVersion++;
+  demo = true;
+  $("sheet").value = stockSample;
+  report();
+};
+$("choose").onclick = () => $("upload").click();
+$("upload").onchange = async () => {
+  const file = $("upload").files[0];
+  if (!file) return;
+  $("upload").value = "";
+  $("clear").click();
+  const version = inputVersion;
+  try {
+    if (file.size > 256000) throw Error("LIMIT");
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(
+      await file.arrayBuffer(),
+    );
+    if (version !== inputVersion) return;
+    $("sheet").value = text;
+    report();
+  } catch (e) {
+    if (version === inputVersion) $("totals").textContent = explain(e.message);
+  }
+};
+$("save").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([result.csv], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = "aselstor-stok.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+$("sheet").value = stockSample;
+stockCopy();

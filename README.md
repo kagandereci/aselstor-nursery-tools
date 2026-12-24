@@ -4,6 +4,15 @@
 
 Check plant height and stem diameter before importing a nursery spreadsheet. Normalize mixed units, flag invalid records and generate QR labels locally. No account, server or network access is needed after installation.
 
+## Prepare stock for bulk import
+
+[Open the tool](https://aselstor-nursery-tools.brightjam14.chatgpt.site/), switch to English and replace the question mark in the example. Paste an Excel range with headers or open UTF-8 CSV. Supply species and quantity, optionally one company species name per line for matching. No account access. Up to 1,000 lots and 256,000 bytes. Repeats are flagged and retained. Invalid rows are excluded. Blank units and stages default to adet and SATISA_HAZIR. Review the CSV and test a small batch in Aselstor before importing. QR labels use a separate code and size list.
+
+```js
+import { prepareStock } from "./src/index.js";
+const { rows, valid, csv } = prepareStock("species;quantity\nDefne;10", "Defne");
+```
+
 ## Print labels without installing Node.js
 
 [Download the offline tool](https://github.com/kagandereci/aselstor-nursery-tools/raw/refs/heads/main/dist/Aselstor-Nursery-Tools.html) and open the saved HTML in a modern browser. If your browser shows source text, use Save As with the .html extension. Select English, try the sample or open a UTF-8 CSV, then choose Print labels. Turn off browser headers and footers for A4. Each code contains only the plant identifier. Review the preview and scan a test label before printing a full batch.
