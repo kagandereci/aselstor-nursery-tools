@@ -1,0 +1,23 @@
+{
+  "name": "aselstor-nursery-tools",
+  "type": "module",
+  "version": "0.1.0",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node test/tools.test.js",
+    "demo": "node examples/demo.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "csv-parse": "^6.2.1",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jsqr": "^1.4.0"
+  },
+  "license": "MIT",
+  "description": "Offline plant measurement, CSV validation and QR tools for nurseries"
+}
