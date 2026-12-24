@@ -6,7 +6,7 @@ Check plant height and stem diameter before importing a nursery spreadsheet. Nor
 
 ## Print labels without installing Node.js
 
-[Download the offline tool](https://github.com/kagandereci/aselstor-nursery-tools/releases/download/v0.2.0/Aselstor-Nursery-Tools.html) and open the saved HTML in a modern browser. Select English, try the sample or open a UTF-8 CSV, then choose Print labels. Turn off browser headers and footers for A4. Each code contains only the plant identifier. Review the preview and scan a test label before printing a full batch.
+[Download the offline tool](https://github.com/kagandereci/aselstor-nursery-tools/raw/refs/heads/main/dist/Aselstor-Nursery-Tools.html) and open the saved HTML in a modern browser. If your browser shows source text, use Save As with the .html extension. Select English, try the sample or open a UTF-8 CSV, then choose Print labels. Turn off browser headers and footers for A4. Each code contains only the plant identifier. Review the preview and scan a test label before printing a full batch.
 
 The offline tool accepts 200 records and 256,000 bytes per file. It reads semicolon, comma and tab delimiters. Edit the text and press Validate to refresh the preview. Error numbers count logical records including the header. Only valid records appear in the export. For privacy, no data is sent to an external QR service. The browser may keep local form history and downloaded files.
 

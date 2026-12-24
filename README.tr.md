@@ -4,7 +4,7 @@ Fidanlık listelerinde boy ve gövde çapı ölçülerini düzenler, geçersiz C
 
 ## Kurulum gerektirmeyen etiket aracı
 
-[Çevrimdışı aracı indir](https://github.com/kagandereci/aselstor-nursery-tools/releases/download/v0.2.0/Aselstor-Nursery-Tools.html) ve kaydettiğin HTML dosyasını tarayıcıda aç. Örneği dene veya **Dosya aç** ile UTF-8 CSV seç. Hataları metin alanında düzeltip **Kontrol et** düğmesine bas. Sadece geçerli kayıtları indir veya A4’e yazdır. Tarayıcının baskı üst ve alt bilgilerini kapat. Toplu baskıdan önce bir etiketi telefonla okut.
+[Çevrimdışı aracı indir](https://github.com/kagandereci/aselstor-nursery-tools/raw/refs/heads/main/dist/Aselstor-Nursery-Tools.html) ve kaydettiğin HTML dosyasını tarayıcıda aç. Tarayıcı kaynak metni gösterirse dosyayı .html uzantısıyla kaydet. Örneği dene veya **Dosya aç** ile UTF-8 CSV seç. Hataları metin alanında düzeltip **Kontrol et** düğmesine bas. Sadece geçerli kayıtları indir veya A4’e yazdır. Tarayıcının baskı üst ve alt bilgilerini kapat. Toplu baskıdan önce bir etiketi telefonla okut.
 
 Tek dosyada en fazla 200 kayıt ve 256.000 bayt desteklenir. QR yalnızca özgün fidan kodunu içerir. CSV çıktısı santimetre kullanır. Formül gibi başlayan kodların önüne güvenlik için tek tırnak eklenir. Baştaki sıfırları korumak için kod sütununu elektronik tabloya metin olarak aktar. İndirilen dosyalar ve tarayıcı form geçmişi cihazda kalabilir.
 
