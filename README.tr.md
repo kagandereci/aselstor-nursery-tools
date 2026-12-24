@@ -1,12 +1,14 @@
 # Aselstor Nursery Tools
 
+**Aselstor Community Edition** · [Canlı demo](https://aselstor-community.brightjam14.chatgpt.site/?demo=1) · [Kaynak kodu](https://github.com/kagandereci/aselstor-nursery-tools/tree/community-edition) · [Aselstor.com ticari platformu](https://aselstor.com/)
+
+Demo, GPLv3 lisanslı Community Edition’ı örnek verilerle çalıştırır. Ticari platformun müşteri verilerine bağlanmaz.
+
 Fidanlık listelerinde boy ve gövde çapı ölçülerini düzenler, geçersiz CSV kayıtlarını ayırır ve cihazda QR üretir. Kurulumdan sonra internet bağlantısı gerekmez.
 
 [Stok listesini kontrol et](https://aselstor-nursery-tools.brightjam14.chatgpt.site/#stock) · [QR etiketi yazdır](https://aselstor-nursery-tools.brightjam14.chatgpt.site/#qr) · [Kullanım deneyimini paylaş](https://github.com/kagandereci/aselstor-nursery-tools/issues/new?template=experience.md)
 
 ![Aselstor Nursery Tools · CSV](docs/stock.png)
-
-Stok ve satış takibi için [Aselstor Community Edition’ı deneyin](https://aselstor-community.brightjam14.chatgpt.site/). [Community Edition kaynak kodu](https://github.com/kagandereci/aselstor-nursery-tools/tree/community-edition) ayrı dalda GPLv3 lisansıyla yayımlanıyor. Bu daldaki Nursery Tools, MIT lisansını koruyor.
 
 ## Stok aktarımı
 

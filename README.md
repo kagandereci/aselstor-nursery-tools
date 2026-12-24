@@ -1,5 +1,9 @@
 # Aselstor Nursery Tools
 
+**Aselstor Community Edition** · [Interactive demo](https://aselstor-community.brightjam14.chatgpt.site/?demo=1) · [Source code](https://github.com/kagandereci/aselstor-nursery-tools/tree/community-edition) · [Commercial platform at Aselstor.com](https://aselstor.com/)
+
+The demo runs the GPL-3.0-only Community Edition with sample data. Try a sale, check the remaining stock and print a QR label. The commercial platform is separate and shares no customer data with the demo.
+
 [English](README.md) · [Türkçe](README.tr.md) · [MIT](LICENSE)
 
 Check plant height and stem diameter before importing a nursery spreadsheet. Normalize mixed units, flag invalid records and generate QR labels locally. No account, server or network access is needed after installation.
@@ -7,8 +11,6 @@ Check plant height and stem diameter before importing a nursery spreadsheet. Nor
 [Try stock validation](https://aselstor-nursery-tools.brightjam14.chatgpt.site/?lang=en#stock) · [Print QR labels](https://aselstor-nursery-tools.brightjam14.chatgpt.site/?lang=en#qr) · [Report a field experience](https://github.com/kagandereci/aselstor-nursery-tools/issues/new?template=experience.md)
 
 ![Aselstor Nursery Tools · CSV](docs/stock.png)
-
-For ongoing inventory and sales, try [Aselstor Community Edition](https://aselstor-community.brightjam14.chatgpt.site/). The [separate Community Edition branch](https://github.com/kagandereci/aselstor-nursery-tools/tree/community-edition) is licensed under GPL-3.0-only. Nursery Tools on this branch remains MIT-licensed.
 
 ## Prepare stock for bulk import
 
