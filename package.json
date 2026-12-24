@@ -1,11 +1,12 @@
 {
   "name": "aselstor-nursery-tools",
   "type": "module",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "exports": "./src/index.js",
   "scripts": {
     "test": "node test/tools.test.js",
-    "demo": "node examples/demo.js"
+    "demo": "node examples/demo.js",
+    "build": "node web/build.js"
   },
   "engines": {
     "node": ">=20"
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",
+    "esbuild": "^0.25.12",
     "jsqr": "^1.4.0"
   },
   "license": "MIT",

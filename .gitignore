@@ -4,3 +4,4 @@ examples/preview.svg
 coverage/
 *.log
 .DS_Store
+dist/

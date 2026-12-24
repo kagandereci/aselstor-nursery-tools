@@ -81,3 +81,27 @@ test("decode rendered QR locally", async () => {
   }).render();
   assert.equal(jsQR(new Uint8ClampedArray(pixels), width, height)?.data, code);
 });
+
+import { exportCsv } from "../src/index.js";
+for (const locale of ["en-US", "tr-TR"]) {
+  test("preserve CSV codes, missing values and mixed units " + locale, () => {
+    const input = 'kod;boy;çap\n"A;""1";80 cm – 1 m;8-12 mm\nB;;5 cm';
+    const { valid } = validateCsv(input);
+    const out = exportCsv(valid, locale);
+    assert.equal(out.charCodeAt(0), 0xfeff);
+    assert.deepEqual(validateCsv(out), { valid, errors: [] });
+  });
+}
+for (const sign of ["=", "+", "-", "@", "＝"]) {
+  test("protect spreadsheets from " + sign, () => {
+    const out = exportCsv([{ code: sign + "123", height: parseRange("1 m") }]);
+    assert.equal(validateCsv(out).valid[0].code, "'" + sign + "123");
+  });
+}
+test("no invalid records exported", () => {
+  const { valid } = validateCsv("code;height\nA;12 mm\nB;1-0 cm\nC;invalid");
+  assert.deepEqual(
+    validateCsv(exportCsv(valid)).valid.map((r) => r.code),
+    ["A"],
+  );
+});

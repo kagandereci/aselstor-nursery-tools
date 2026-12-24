@@ -4,6 +4,14 @@
 
 Check plant height and stem diameter before importing a nursery spreadsheet. Normalize mixed units, flag invalid records and generate QR labels locally. No account, server or network access is needed after installation.
 
+## Print labels without installing Node.js
+
+[Download the offline tool](https://github.com/kagandereci/aselstor-nursery-tools/releases/download/v0.2.0/Aselstor-Nursery-Tools.html) and open the saved HTML in a modern browser. Select English, try the sample or open a UTF-8 CSV, then choose Print labels. Turn off browser headers and footers for A4. Each code contains only the plant identifier. Review the preview and scan a test label before printing a full batch.
+
+The offline tool accepts 200 records and 256,000 bytes per file. It reads semicolon, comma and tab delimiters. Edit the text and press Validate to refresh the preview. Error numbers count logical records including the header. Only valid records appear in the export. For privacy, no data is sent to an external QR service. The browser may keep local form history and downloaded files.
+
+Run `npm run build` after installation to reproduce the standalone file in dist. The library also exports `exportCsv(valid, "en-US")` for validated rows. Output uses UTF-8 BOM, semicolons and centimetres. A leading apostrophe protects formula-like codes in spreadsheets and changes those identifiers in the export. QR labels preserve original codes. Import the code column as text to preserve leading zeroes.
+
 ## Quick start
 
 Use Node.js 20 or newer. Run from the project root.
