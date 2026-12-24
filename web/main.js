@@ -239,6 +239,7 @@ function report() {
   $("save").disabled = true;
   $("totals").className = "bad";
   $("lots").replaceChildren();
+  $("trial").hidden = !demo || $("sheet").value !== stockSample;
   $("demo").textContent = demo ? t("Örnek liste", "Example list") : "";
   try {
     if (!$("sheet").value.trim()) {
@@ -282,15 +283,25 @@ function report() {
 }
 function stockCopy() {
   const labels = {
+    template: t("Şablon indir", "Get template"),
+    trial: t(
+      "Dene · Biberiye miktarını 30 yap",
+      "Try it · Set Biberiye quantity to 30",
+    ),
+    feedback: t("Deneyimini paylaş (GitHub)", "Share feedback on GitHub"),
+    safe: t(
+      "Kopyalanan bağlantı yalnızca aracı açar. GitHub yorumları herkese açıktır. Firma ve müşteri bilgisi veya gerçek stok dosyası paylaşmayın.",
+      "The link opens the tool without your data. GitHub feedback is public. Leave out company, customer and inventory data.",
+    ),
     stockTab: t("Stok aktarımı", "Stock import"),
     qrTab: t("QR etiketleri", "QR labels"),
     stockTitle: t(
-      "Stok listenizi Aselstor’a hazırlayın",
-      "Prepare stock for Aselstor",
+      "Fidan stok listenizi kontrol edin",
+      "Check your nursery stock list",
     ),
     lead: t(
-      "Excel’den yapıştırın, hatalı satırları düzeltin ve Toplu Fide Girişi için CSV indirin.",
-      "Paste from Excel, fix errors and download a CSV for bulk import.",
+      "Excel’den yapıştırın, hataları düzeltin ve Aselstor için CSV indirin. Ücretsiz ve üyeliksiz.",
+      "Paste from Excel, fix errors and download a CSV for Aselstor. Free, no signup.",
     ),
     listTitle: t("Fidan listesi", "Plant list"),
     choose: t("CSV aç", "Open CSV"),
@@ -316,6 +327,7 @@ function stockCopy() {
     save: t("CSV indir", "Download CSV"),
   };
   for (const [id, v] of Object.entries(labels)) $(id).textContent = v;
+  tab(!$("qr").hidden);
   $("library").placeholder = t(
     "Her satıra bir tür adı yazın.",
     "Enter one species per line.",
@@ -329,13 +341,17 @@ function stockCopy() {
   report();
 }
 function tab(qr) {
+  $("copyLink").textContent = qr
+    ? t("QR aracı bağlantısını kopyala", "Copy QR tool link")
+    : t("Stok aracı bağlantısını kopyala", "Copy stock tool link");
+  $("copied").hidden = true;
   $("qr").hidden = !qr;
   $("stock").hidden = qr;
   $("stockTab").setAttribute("aria-pressed", String(!qr));
   $("qrTab").setAttribute("aria-pressed", String(qr));
 }
-$("stockTab").onclick = () => tab(false);
-$("qrTab").onclick = () => tab(true);
+$("stockTab").onclick = () => selectTab(false);
+$("qrTab").onclick = () => selectTab(true);
 $("language").addEventListener("click", stockCopy);
 $("sheet").oninput = () => {
   inputVersion++;
@@ -386,3 +402,49 @@ $("save").onclick = () => {
 };
 $("sheet").value = stockSample;
 stockCopy();
+
+const publicUrl = "https://aselstor-nursery-tools.brightjam14.chatgpt.site/";
+$("copyLink").onclick = async () => {
+  const link =
+    publicUrl + (en ? "?lang=en" : "") + ($("qr").hidden ? "#stock" : "#qr");
+  const status = $("copied");
+  try {
+    await navigator.clipboard.writeText(link);
+    status.textContent = t("Bağlantı kopyalandı.", "Link copied.");
+  } catch {
+    status.textContent = link;
+  }
+  status.hidden = false;
+};
+$("trial").onclick = () => {
+  if (!demo) return;
+  $("sheet").value = stockSample.replace(";?;", ";30;");
+  inputVersion++; report();
+  $("sheet").focus();
+};
+$("template").onclick = () => {
+  const a = document.createElement("a");
+  const header = en
+    ? "species;quantity;height;diameter;stage"
+    : "Tür;Adet;Boy;Çap;Aşama";
+  a.href = URL.createObjectURL(
+    new Blob(["\ufeff" + header + "\r\n"], { type: "text/csv;charset=utf-8" }),
+  );
+  a.download = "aselstor-template.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+if (new URLSearchParams(location.search).get("lang") === "en")
+  $("language").click();
+function route() {
+  tab(location.hash === "#qr");
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+function selectTab(qr) {
+  tab(qr);
+  if (location.protocol.startsWith("http"))
+    history.replaceState(null, "", qr ? "#qr" : "#stock");
+}

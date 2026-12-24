@@ -2,6 +2,10 @@
 
 Fidanlık listelerinde boy ve gövde çapı ölçülerini düzenler, geçersiz CSV kayıtlarını ayırır ve cihazda QR üretir. Kurulumdan sonra internet bağlantısı gerekmez.
 
+[Stok listesini kontrol et](https://aselstor-nursery-tools.brightjam14.chatgpt.site/#stock) · [QR etiketi yazdır](https://aselstor-nursery-tools.brightjam14.chatgpt.site/#qr) · [Kullanım deneyimini paylaş](https://github.com/kagandereci/aselstor-nursery-tools/issues/new?template=experience.md)
+
+![Aselstor Nursery Tools · CSV](docs/stock.png)
+
 ## Stok aktarımı
 
 [Aracı aç](https://aselstor-nursery-tools.brightjam14.chatgpt.site/) ve örnekteki Biberiye miktarını düzelt. Excel’den başlıklarla birlikte yapıştır veya UTF-8 CSV aç. Tür ve Adet zorunlu. En fazla 1.000 parti ve 256.000 bayt desteklenir. Aselstor’da tanımlı tür adlarını satır satır yapıştırarak isteğe bağlı eşleştirme yapabilirsin. Firma hesabına bağlanmaz.

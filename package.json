@@ -1,7 +1,7 @@
 {
   "name": "aselstor-nursery-tools",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "exports": "./src/index.js",
   "scripts": {
     "test": "node --test test/*.test.js",

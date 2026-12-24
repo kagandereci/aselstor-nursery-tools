@@ -11,7 +11,19 @@
       name="description"
       content="Excel stok listenizi Aselstor toplu giriş şablonuna dönüştürün, hataları kontrol edin ve QR etiketleri yazdırın."
     />
-    <title>Aselstor Nursery Tools</title>
+    <title>
+      Ücretsiz Fidan Stok Şablonu ve QR Etiket Oluşturucu | Aselstor
+    </title>
+    <meta
+      property="og:title"
+      content="Fidan stok listesini kontrol et, QR etiketlerini yazdır"
+    />
+    <meta
+      property="og:description"
+      content="Excel’den yapıştır, hatalı miktarları bul ve CSV indir. Ücretsiz, üyeliksiz, dosyan cihazında kalır."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="referrer" content="no-referrer" />
     <style>
       * {
         box-sizing: border-box;
@@ -383,6 +395,29 @@
           padding: 8px 4px;
         }
       }
+      #links {
+        justify-content: flex-start;
+        gap: 18px;
+      }
+      #links a {
+        color: #28571c;
+        text-underline-offset: 4px;
+      }
+      #trial {
+        background: #fff4d9;
+        color: #6a4514;
+        border: 1px solid #e2c788;
+        margin-bottom: 10px;
+        text-align: left;
+      }
+      #safe,
+      #copied {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      #sheet {
+        tab-size: 9;
+      }
       @page {
         size: A4;
         margin: 10mm;
@@ -476,8 +511,11 @@
               />
             </g>
           </svg>
-          <h1 id="stockTitle"></h1>
-          <p id="lead"></p>
+          <h1 id="stockTitle">Fidan stok listenizi kontrol edin</h1>
+          <p id="lead">
+            Excel’den yapıştırın, hatalı miktarları bulun ve Aselstor için CSV
+            indirin. Ücretsiz ve üyeliksiz.
+          </p>
         </div>
         <div class="work">
           <section>
@@ -487,13 +525,15 @@
               ><input hidden type="file" id="upload" accept=".csv,.txt,.tsv" />
             </div>
             <p id="guide"></p>
+            <button id="trial"></button>
             <textarea
               id="sheet"
               aria-labelledby="listTitle"
               spellcheck="false"
             ></textarea>
             <div class="row">
-              <button id="example"></button><button id="clear"></button>
+              <button id="example"></button><button id="template"></button
+              ><button id="clear"></button>
             </div>
             <details>
               <summary id="match"></summary>
@@ -563,8 +603,26 @@
         <div id="labels"></div>
       </div>
       <footer>
+        <div class="row" id="links">
+          <button id="copyLink"></button>
+          <a
+            href="https://github.com/kagandereci/aselstor-nursery-tools/issues/new?template=experience.md"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="feedback"
+          ></a>
+          <a
+            href="https://github.com/kagandereci/aselstor-nursery-tools"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+        <p role="status" id="copied" hidden></p>
+        <p id="safe"></p>
+
         <details>
-          <summary>MIT · v0.3.0 · Lisanslar / Licenses</summary>
+          <summary>MIT · v0.4.0 · Lisanslar / Licenses</summary>
           <pre><!--credits--></pre>
         </details>
       </footer>
