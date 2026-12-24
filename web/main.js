@@ -37,6 +37,7 @@ const measure = (value) => formatRange(value, en ? "en-US" : "tr-TR");
 function localize() {
   document.documentElement.lang = en ? "en" : "tr";
   const copy = {
+    platform: t("Aselstor’a git ↗", "Visit Aselstor ↗"),
     language: t("English", "Türkçe"),
     title: t("Fidan listesinden QR etikete", "From plant list to QR labels"),
     intro: t(

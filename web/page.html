@@ -7,6 +7,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
     />
+    <meta name="description" content="Fidan listenizdeki boy ve çap ölçülerini kontrol edin, QR kodlu etiketleri ücretsiz hazırlayın ve A4 kâğıda yazdırın." />
     <title>Aselstor Nursery Tools</title>
     <style>
       * {
@@ -42,6 +43,12 @@
         display: flex;
         align-items: center;
         gap: 10px;
+      }
+      header a {
+        font-size: 15px;
+        color: #175943;
+        font-weight: 600;
+        text-underline-offset: 4px;
       }
       h1 {
         font:
@@ -236,7 +243,11 @@
             />
           </svg>
           Aselstor Nursery Tools</b
-        ><button id="language">English</button>
+        >
+        <nav class="row">
+          <a id="platform" href="https://aselstor.com/" target="_blank" rel="noopener noreferrer">Aselstor’a git ↗</a>
+          <button id="language">English</button>
+        </nav>
       </header>
       <h1 id="title"></h1>
       <p id="intro"></p>
