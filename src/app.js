@@ -42,6 +42,10 @@ function notice(s) {
   $("notice").textContent = s;
 }
 function load() {
+  if (new URLSearchParams(location.search).get("demo") === "1") {
+    data = fresh(true);
+    return;
+  }
   try {
     snap = localStorage.getItem(key);
     if (snap) {
@@ -161,9 +165,9 @@ const stats = (items) =>
   "</div>";
 function render() {
   $("mode").textContent = demo
-    ? "Örnek fidanlık · Geçici"
+    ? "Demo · Örnek veriler"
     : "Kendi fidanlığım · Yerel";
-  $("switch").textContent = demo ? "Kendi fidanlığıma geç" : "Örneği dene";
+  $("switch").textContent = demo ? "Kendi fidanlığıma geç" : "Demoyu aç";
   $("switch").disabled = blocked;
   $("nav").innerHTML = tabs
     .map(
@@ -189,10 +193,10 @@ function render() {
       '<div class="hero">' +
       landscape +
       "<h1>" +
-      (demo ? "Fidanlığınıza göz atın" : "Fidanlığım") +
+      (demo ? "Fidanlık yönetimi demosu" : "Fidanlığım") +
       "</h1><p>" +
       (demo
-        ? "Bir partiden satış yapın, kalan stok anında güncellensin. Örnekteki değişiklikler geçicidir."
+        ? "Zeytin satırında Satış’a basıp 5 adetlik satış kaydedin. Stok 300’den 295’e iner. Demo işlemleri geçicidir ve Aselstor hesabınıza kaydedilmez."
         : "Stoklarınızı ve satışlarınızı bu cihazda yönetin.") +
       '</p><div class="actions">' +
       newLot +
@@ -419,6 +423,12 @@ $("switch").onclick = () => {
       demo = true;
       data = fresh(true);
     }
+    if (location.protocol.startsWith("http"))
+      history.replaceState(
+        null,
+        "",
+        location.pathname + (demo ? "?demo=1" : ""),
+      );
     navigate(0);
   } catch {
     demo = true;

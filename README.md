@@ -1,14 +1,18 @@
-# Aselstor Community Edition 0.1.0
+# Aselstor Community Edition 0.1.1
 
 Tek fidanlık, tek cihaz ve tek kullanıcı için Türkçe stok ve satış uygulaması. Yalnızca bu sürüm için yazılmıştır. Bulut hesabı ve ticari uygulamayla veri bağlantısı yoktur.
 
-[Tarayıcıda dene](https://aselstor-community.brightjam14.chatgpt.site/) · [ZIP indir](https://github.com/kagandereci/aselstor-nursery-tools/archive/refs/heads/community-edition.zip) · [Katkıda bulun](CONTRIBUTING.md)
+[Canlı demo](https://aselstor-community.brightjam14.chatgpt.site/?demo=1) · [Aselstor.com — ticari platform](https://aselstor.com/) · [ZIP indir](https://github.com/kagandereci/aselstor-nursery-tools/archive/refs/heads/community-edition.zip) · [Katkıda bulun](CONTRIBUTING.md)
 
 **İlk deneme için** örnek fidanlıkta Zeytin satırındaki Satış düğmesine basın. 5 adet satıp stok ve tutarı kontrol edin. Örnek veriler sayfayı yenileyince sıfırlanır. Gerçek kayıtlar için kendi fidanlığınıza geçin ve düzenli JSON yedeği alın. Web sürümü ve yerel sürüm ayrı depolama alanları kullanır.
 
 ![Örnek fidanlıkta stok ve satış görünümü](docs/example.png)
 
 ## Local-first nursery management
+
+[Interactive demo](https://aselstor-community.brightjam14.chatgpt.site/?demo=1) · [Commercial platform](https://aselstor.com/)
+
+The demo runs the open-source Community Edition with synthetic data. It does not access the commercial platform or its customers.
 
 Single-user nursery inventory, greenhouse and plot management, stock movements, sales and printable QR labels. The interface is in Turkish. Try the demo above or run `python3 start.py` after extracting the ZIP. Stock is stored in your browser profile. Keep regular JSON backups. This independent GPL-3.0-only edition lives on the `community-edition` branch. The default branch contains the separate MIT-licensed Nursery Tools project.
 

@@ -10,7 +10,7 @@ PORT = 48173
 
 class Page(BaseHTTPRequestHandler):
     def do_GET(self):
-        if self.headers.get("Host") != f"{HOST}:{PORT}" or self.path != "/":
+        if self.headers.get("Host") != f"{HOST}:{PORT}" or self.path not in ("/", "/?demo=1"):
             self.send_error(404)
             return
         self.send_response(200)

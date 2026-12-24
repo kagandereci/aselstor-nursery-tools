@@ -411,3 +411,22 @@ label select,
     padding: 2mm 2mm 2mm 0;
   }
 }
+
+#cloud {
+  color: #fff;
+  font-size: 15px;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+footer a {
+  color: #265337;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  #switch {
+    width: 100%;
+  }
+  .right {
+    gap: 8px;
+  }
+}
