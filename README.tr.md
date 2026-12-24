@@ -6,6 +6,8 @@ Fidanlık listelerinde boy ve gövde çapı ölçülerini düzenler, geçersiz C
 
 ![Aselstor Nursery Tools · CSV](docs/stock.png)
 
+Stok ve satış takibi için [Aselstor Community Edition’ı deneyin](https://aselstor-community.brightjam14.chatgpt.site/). [Community Edition kaynak kodu](https://github.com/kagandereci/aselstor-nursery-tools/tree/community-edition) ayrı dalda GPLv3 lisansıyla yayımlanıyor. Bu daldaki Nursery Tools, MIT lisansını koruyor.
+
 ## Stok aktarımı
 
 [Aracı aç](https://aselstor-nursery-tools.brightjam14.chatgpt.site/) ve örnekteki Biberiye miktarını düzelt. Excel’den başlıklarla birlikte yapıştır veya UTF-8 CSV aç. Tür ve Adet zorunlu. En fazla 1.000 parti ve 256.000 bayt desteklenir. Aselstor’da tanımlı tür adlarını satır satır yapıştırarak isteğe bağlı eşleştirme yapabilirsin. Firma hesabına bağlanmaz.
